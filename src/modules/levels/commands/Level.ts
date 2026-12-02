@@ -1,4 +1,4 @@
-import { bold, CommandInteraction, EmbedBuilder, SlashCommandBuilder } from 'discord.js';
+import { bold, ChatInputCommandInteraction, EmbedBuilder, SlashCommandBuilder } from 'discord.js';
 import { getCommandUserGuild } from '../../../services/CommandUserGuildResolver';
 import { calculateLevel } from '../LevelCalculator';
 import { UserGuildModel } from '../../../models';
@@ -13,7 +13,7 @@ export const data = new SlashCommandBuilder()
             .setRequired(false)
     );
 
-export async function execute(interaction: CommandInteraction) {
+export async function execute(interaction: ChatInputCommandInteraction) {
     const [userGuild, targetUser] = await getCommandUserGuild(interaction);
 
     if (!userGuild || !userGuild.xp) {
