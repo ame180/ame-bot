@@ -1,4 +1,4 @@
-import { User as DiscordUser, CommandInteraction } from 'discord.js';
+import { User as DiscordUser, ChatInputCommandInteraction } from 'discord.js';
 import { UserModel, UserGuildModel } from '../models';
 
 /**
@@ -6,7 +6,7 @@ import { UserModel, UserGuildModel } from '../models';
  *
  * @param interaction
  */
-export async function getCommandUserGuild(interaction: CommandInteraction): Promise<[typeof UserGuildModel|null, DiscordUser|null]> {
+export async function getCommandUserGuild(interaction: ChatInputCommandInteraction): Promise<[typeof UserGuildModel|null, DiscordUser|null]> {
     const targetUser = interaction.options.get('user')?.user;
     const userExternalId = targetUser ? targetUser.id : interaction.user.id;
     const userGuild = await UserGuildModel.findOne({
