@@ -16,6 +16,8 @@ const connection = new Sequelize(
         },
         dialectOptions: {
             charset: 'utf8mb4',
+            // caching_sha2_password fetches the RSA key over plaintext on a cold auth cache; accepted on the internal compose network.
+            allowPublicKeyRetrieval: true,
         }
     }
 );

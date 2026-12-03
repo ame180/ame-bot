@@ -7,7 +7,10 @@ const dbConfig = {
         password: config.MYSQL_PASSWORD,
         database: config.MYSQL_DATABASE,
         host: 'mysql',
-        port: 3306
+        port: 3306,
+        dialectOptions: {
+            allowPublicKeyRetrieval: true,
+        },
     }
 };
 
